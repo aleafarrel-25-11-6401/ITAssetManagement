@@ -40,10 +40,16 @@ namespace ITAssetManagement.Views
             this.lblPetunjuk = new System.Windows.Forms.Label();
             this.btnReset = new System.Windows.Forms.Button();
             this.btnSimpan = new System.Windows.Forms.Button();
+            this.grpHapusAkun = new System.Windows.Forms.GroupBox();
+            this.lblInfoHapus = new System.Windows.Forms.Label();
+            this.lblPasswordHapus = new System.Windows.Forms.Label();
+            this.txtPasswordHapus = new System.Windows.Forms.TextBox();
+            this.btnHapusAkun = new System.Windows.Forms.Button();
             this.grpInfo.SuspendLayout();
             this.tlpInfo.SuspendLayout();
             this.grpUbah.SuspendLayout();
             this.tlpUbah.SuspendLayout();
+            this.grpHapusAkun.SuspendLayout();
             this.SuspendLayout();
             // 
             // grpInfo
@@ -332,11 +338,76 @@ namespace ITAssetManagement.Views
             this.btnSimpan.UseVisualStyleBackColor = false;
             this.btnSimpan.Click += new System.EventHandler(this.btnSimpan_Click);
             // 
+            // grpHapusAkun
+            // 
+            this.grpHapusAkun.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.grpHapusAkun.BackColor = System.Drawing.Color.White;
+            this.grpHapusAkun.Controls.Add(this.btnHapusAkun);
+            this.grpHapusAkun.Controls.Add(this.txtPasswordHapus);
+            this.grpHapusAkun.Controls.Add(this.lblPasswordHapus);
+            this.grpHapusAkun.Controls.Add(this.lblInfoHapus);
+            this.grpHapusAkun.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
+            this.grpHapusAkun.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(185)))), ((int)(((byte)(28)))), ((int)(((byte)(28)))));
+            this.grpHapusAkun.Location = new System.Drawing.Point(20, 410);
+            this.grpHapusAkun.Name = "grpHapusAkun";
+            this.grpHapusAkun.Size = new System.Drawing.Size(853, 145);
+            this.grpHapusAkun.TabIndex = 2;
+            this.grpHapusAkun.TabStop = false;
+            this.grpHapusAkun.Text = "Hapus Akun (Khusus Staff IT)";
+            // 
+            // lblInfoHapus
+            // 
+            this.lblInfoHapus.AutoSize = true;
+            this.lblInfoHapus.Font = new System.Drawing.Font("Segoe UI", 8.5F);
+            this.lblInfoHapus.ForeColor = System.Drawing.Color.DimGray;
+            this.lblInfoHapus.Location = new System.Drawing.Point(19, 28);
+            this.lblInfoHapus.Name = "lblInfoHapus";
+            this.lblInfoHapus.Size = new System.Drawing.Size(610, 19);
+            this.lblInfoHapus.TabIndex = 0;
+            this.lblInfoHapus.Text = "* Penghapusan akun bersifat permanen. Anda tidak dapat login lagi, namun data riwayat aktivitas tetap dipertahankan.";
+            // 
+            // lblPasswordHapus
+            // 
+            this.lblPasswordHapus.AutoSize = true;
+            this.lblPasswordHapus.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.lblPasswordHapus.ForeColor = System.Drawing.Color.Black;
+            this.lblPasswordHapus.Location = new System.Drawing.Point(19, 58);
+            this.lblPasswordHapus.Name = "lblPasswordHapus";
+            this.lblPasswordHapus.Size = new System.Drawing.Size(188, 20);
+            this.lblPasswordHapus.TabIndex = 1;
+            this.lblPasswordHapus.Text = "Konfirmasi Password Saat Ini";
+            // 
+            // txtPasswordHapus
+            // 
+            this.txtPasswordHapus.Font = new System.Drawing.Font("Segoe UI", 9.5F);
+            this.txtPasswordHapus.ForeColor = System.Drawing.Color.Black;
+            this.txtPasswordHapus.Location = new System.Drawing.Point(19, 84);
+            this.txtPasswordHapus.Name = "txtPasswordHapus";
+            this.txtPasswordHapus.Size = new System.Drawing.Size(260, 29);
+            this.txtPasswordHapus.TabIndex = 2;
+            this.txtPasswordHapus.UseSystemPasswordChar = true;
+            // 
+            // btnHapusAkun
+            // 
+            this.btnHapusAkun.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(239)))), ((int)(((byte)(68)))), ((int)(((byte)(68)))));
+            this.btnHapusAkun.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnHapusAkun.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
+            this.btnHapusAkun.ForeColor = System.Drawing.Color.White;
+            this.btnHapusAkun.Location = new System.Drawing.Point(295, 79);
+            this.btnHapusAkun.Name = "btnHapusAkun";
+            this.btnHapusAkun.Size = new System.Drawing.Size(175, 38);
+            this.btnHapusAkun.TabIndex = 3;
+            this.btnHapusAkun.Text = "Hapus Akun Saya";
+            this.btnHapusAkun.UseVisualStyleBackColor = false;
+            this.btnHapusAkun.Click += new System.EventHandler(this.btnHapusAkun_Click);
+            // 
             // UC_Profil
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(245)))), ((int)(((byte)(247)))), ((int)(((byte)(250)))));
+            this.Controls.Add(this.grpHapusAkun);
             this.Controls.Add(this.grpUbah);
             this.Controls.Add(this.grpInfo);
             this.Name = "UC_Profil";
@@ -348,6 +419,8 @@ namespace ITAssetManagement.Views
             this.grpUbah.PerformLayout();
             this.tlpUbah.ResumeLayout(false);
             this.tlpUbah.PerformLayout();
+            this.grpHapusAkun.ResumeLayout(false);
+            this.grpHapusAkun.PerformLayout();
             this.ResumeLayout(false);
 
         }
@@ -377,5 +450,10 @@ namespace ITAssetManagement.Views
         private System.Windows.Forms.Label lblPetunjuk;
         private System.Windows.Forms.Button btnSimpan;
         private System.Windows.Forms.Button btnReset;
+        private System.Windows.Forms.GroupBox grpHapusAkun;
+        private System.Windows.Forms.Label lblInfoHapus;
+        private System.Windows.Forms.Label lblPasswordHapus;
+        private System.Windows.Forms.TextBox txtPasswordHapus;
+        private System.Windows.Forms.Button btnHapusAkun;
     }
 }

@@ -26,10 +26,6 @@ namespace ITAssetManagement.Controllers
 
             try
             {
-                string usernamePelaku = (UserSession.Current != null && !string.IsNullOrWhiteSpace(UserSession.Current.Username))
-                    ? UserSession.Current.Username.Trim()
-                    : item.OlehUser;
-
                 DataStore.Insert("riwayat", new
                 {
                     waktu = sekarang.ToUniversalTime().ToString("yyyy-MM-ddTHH:mm:ssZ"),
@@ -39,8 +35,7 @@ namespace ITAssetManagement.Controllers
                     jumlah = item.Jumlah,
                     nama_karyawan = item.NamaKaryawan,
                     catatan = item.Catatan,
-                    oleh_user = item.OlehUser,
-                    username_pelaku = usernamePelaku
+                    oleh_user = item.OlehUser
                 });
             }
             catch

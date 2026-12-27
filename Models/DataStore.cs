@@ -25,6 +25,7 @@ namespace ITAssetManagement.Models
         private static List<KaryawanItem> _karyawanCache;
         private static List<AlokasiItem> _alokasiCache;
         private static List<RiwayatItem> _riwayatCache;
+        private static List<StaffAccountItem> _staffUsersCache;
 
         // Menyiapkan HttpClient dan membaca kredensial dari App.config satu kali
         private static void InitClient()
@@ -58,6 +59,7 @@ namespace ITAssetManagement.Models
             _karyawanCache = null;
             _alokasiCache = null;
             _riwayatCache = null;
+            _staffUsersCache = null;
             _cacheLoadedAt = DateTime.MinValue;
         }
 
@@ -182,6 +184,25 @@ namespace ITAssetManagement.Models
                 SetCache(ref _riwayatCache, list);
             }
             return _riwayatCache;
+        }
+
+        // Mengambil daftar akun Staff IT (non-Admin) tanpa kolom password
+        public static List<StaffAccountItem> GetStaffUsers()
+        {
+            if (_staffUsersCache == null)
+            {
+                var rows = GetRows("app_users?select=username,nama_lengkap,role&role=eq.Staff&order=username.asc", out bool sukses);
+                var list = rows.Select(row => new StaffAccountItem
+                {
+                    Username = ReadString(row, "username"),
+                    NamaLengkap = ReadString(row, "nama_lengkap"),
+                    Role = ReadString(row, "role")
+                }).ToList();
+
+                if (!sukses) return list;
+                SetCache(ref _staffUsersCache, list);
+            }
+            return _staffUsersCache;
         }
 
         // Mencari satu akun pengguna pada tabel 'app_users' berdasarkan username secara case-sensitive

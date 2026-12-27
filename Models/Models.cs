@@ -138,6 +138,14 @@ namespace ITAssetManagement.Models
         }
     }
 
+    // Class model untuk menampilkan daftar akun pengguna Staff IT (non-Admin)
+    public class StaffAccountItem
+    {
+        public string Username { get; set; }
+        public string NamaLengkap { get; set; }
+        public string Role { get; set; }
+    }
+
     // Class model untuk menyimpan data transaksi peminjaman (alokasi) aset beserta jumlah unitnya
     public class AlokasiItem
     {

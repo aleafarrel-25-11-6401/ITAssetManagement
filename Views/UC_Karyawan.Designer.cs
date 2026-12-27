@@ -17,6 +17,9 @@ namespace ITAssetManagement.Views
 
         private void InitializeComponent()
         {
+            this.tabKaryawan = new System.Windows.Forms.TabControl();
+            this.tabPageKaryawan = new System.Windows.Forms.TabPage();
+            this.tabPageStaff = new System.Windows.Forms.TabPage();
             this.grpForm = new System.Windows.Forms.GroupBox();
             this.tlpInputs = new System.Windows.Forms.TableLayoutPanel();
             this.lblNik = new System.Windows.Forms.Label();
@@ -36,10 +39,61 @@ namespace ITAssetManagement.Views
             this.lblCari = new System.Windows.Forms.Label();
             this.txtCari = new System.Windows.Forms.TextBox();
             this.dgvKaryawan = new System.Windows.Forms.DataGridView();
+            this.lblCariStaff = new System.Windows.Forms.Label();
+            this.txtCariStaff = new System.Windows.Forms.TextBox();
+            this.btnHapusStaff = new System.Windows.Forms.Button();
+            this.lblInfoStaff = new System.Windows.Forms.Label();
+            this.dgvStaff = new System.Windows.Forms.DataGridView();
+            this.tabKaryawan.SuspendLayout();
+            this.tabPageKaryawan.SuspendLayout();
+            this.tabPageStaff.SuspendLayout();
             this.grpForm.SuspendLayout();
             this.tlpInputs.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvKaryawan)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.dgvStaff)).BeginInit();
             this.SuspendLayout();
+            // 
+            // tabKaryawan
+            // 
+            this.tabKaryawan.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom)
+            | System.Windows.Forms.AnchorStyles.Left)
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.tabKaryawan.Controls.Add(this.tabPageKaryawan);
+            this.tabKaryawan.Controls.Add(this.tabPageStaff);
+            this.tabKaryawan.Font = new System.Drawing.Font("Segoe UI", 9.5F);
+            this.tabKaryawan.Location = new System.Drawing.Point(12, 10);
+            this.tabKaryawan.Name = "tabKaryawan";
+            this.tabKaryawan.SelectedIndex = 0;
+            this.tabKaryawan.Size = new System.Drawing.Size(869, 565);
+            this.tabKaryawan.TabIndex = 0;
+            this.tabKaryawan.SelectedIndexChanged += new System.EventHandler(this.tabKaryawan_SelectedIndexChanged);
+            // 
+            // tabPageKaryawan
+            // 
+            this.tabPageKaryawan.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(245)))), ((int)(((byte)(247)))), ((int)(((byte)(250)))));
+            this.tabPageKaryawan.Controls.Add(this.dgvKaryawan);
+            this.tabPageKaryawan.Controls.Add(this.txtCari);
+            this.tabPageKaryawan.Controls.Add(this.lblCari);
+            this.tabPageKaryawan.Controls.Add(this.grpForm);
+            this.tabPageKaryawan.Location = new System.Drawing.Point(4, 30);
+            this.tabPageKaryawan.Name = "tabPageKaryawan";
+            this.tabPageKaryawan.Size = new System.Drawing.Size(861, 531);
+            this.tabPageKaryawan.TabIndex = 0;
+            this.tabPageKaryawan.Text = "Data Karyawan";
+            // 
+            // tabPageStaff
+            // 
+            this.tabPageStaff.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(245)))), ((int)(((byte)(247)))), ((int)(((byte)(250)))));
+            this.tabPageStaff.Controls.Add(this.dgvStaff);
+            this.tabPageStaff.Controls.Add(this.lblInfoStaff);
+            this.tabPageStaff.Controls.Add(this.btnHapusStaff);
+            this.tabPageStaff.Controls.Add(this.txtCariStaff);
+            this.tabPageStaff.Controls.Add(this.lblCariStaff);
+            this.tabPageStaff.Location = new System.Drawing.Point(4, 30);
+            this.tabPageStaff.Name = "tabPageStaff";
+            this.tabPageStaff.Size = new System.Drawing.Size(861, 531);
+            this.tabPageStaff.TabIndex = 1;
+            this.tabPageStaff.Text = "Akun Staff IT";
             // 
             // grpForm
             // 
@@ -52,9 +106,9 @@ namespace ITAssetManagement.Views
             this.grpForm.Controls.Add(this.btnUbah);
             this.grpForm.Controls.Add(this.btnTambah);
             this.grpForm.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
-            this.grpForm.Location = new System.Drawing.Point(20, 15);
+            this.grpForm.Location = new System.Drawing.Point(12, 12);
             this.grpForm.Name = "grpForm";
-            this.grpForm.Size = new System.Drawing.Size(853, 170);
+            this.grpForm.Size = new System.Drawing.Size(837, 170);
             this.grpForm.TabIndex = 0;
             this.grpForm.TabStop = false;
             this.grpForm.Text = "Form Data Karyawan (Penerima Aset)";
@@ -84,7 +138,7 @@ namespace ITAssetManagement.Views
             this.tlpInputs.RowCount = 2;
             this.tlpInputs.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 24F));
             this.tlpInputs.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 36F));
-            this.tlpInputs.Size = new System.Drawing.Size(821, 62);
+            this.tlpInputs.Size = new System.Drawing.Size(805, 62);
             this.tlpInputs.TabIndex = 0;
             // 
             // lblNik
@@ -256,7 +310,7 @@ namespace ITAssetManagement.Views
             // 
             this.lblCari.AutoSize = true;
             this.lblCari.Font = new System.Drawing.Font("Segoe UI", 9.5F);
-            this.lblCari.Location = new System.Drawing.Point(20, 203);
+            this.lblCari.Location = new System.Drawing.Point(12, 198);
             this.lblCari.Name = "lblCari";
             this.lblCari.Size = new System.Drawing.Size(113, 21);
             this.lblCari.TabIndex = 1;
@@ -264,10 +318,10 @@ namespace ITAssetManagement.Views
             // 
             // txtCari
             // 
-            this.txtCari.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            this.txtCari.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)
             | System.Windows.Forms.AnchorStyles.Right)));
             this.txtCari.Font = new System.Drawing.Font("Segoe UI", 9.5F);
-            this.txtCari.Location = new System.Drawing.Point(138, 199);
+            this.txtCari.Location = new System.Drawing.Point(130, 194);
             this.txtCari.Name = "txtCari";
             this.txtCari.Size = new System.Drawing.Size(320, 29);
             this.txtCari.TabIndex = 2;
@@ -277,44 +331,116 @@ namespace ITAssetManagement.Views
             // 
             this.dgvKaryawan.AllowUserToAddRows = false;
             this.dgvKaryawan.AllowUserToDeleteRows = false;
-            this.dgvKaryawan.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
-            | System.Windows.Forms.AnchorStyles.Left) 
+            this.dgvKaryawan.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom)
+            | System.Windows.Forms.AnchorStyles.Left)
             | System.Windows.Forms.AnchorStyles.Right)));
             this.dgvKaryawan.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
             this.dgvKaryawan.BackgroundColor = System.Drawing.Color.White;
             this.dgvKaryawan.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.dgvKaryawan.Location = new System.Drawing.Point(20, 238);
+            this.dgvKaryawan.Location = new System.Drawing.Point(12, 232);
             this.dgvKaryawan.Name = "dgvKaryawan";
             this.dgvKaryawan.ReadOnly = true;
             this.dgvKaryawan.RowHeadersVisible = false;
             this.dgvKaryawan.RowHeadersWidth = 51;
             this.dgvKaryawan.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-            this.dgvKaryawan.Size = new System.Drawing.Size(853, 327);
+            this.dgvKaryawan.Size = new System.Drawing.Size(837, 287);
             this.dgvKaryawan.TabIndex = 3;
             this.dgvKaryawan.CellClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvKaryawan_CellClick);
+            // 
+            // lblCariStaff
+            // 
+            this.lblCariStaff.AutoSize = true;
+            this.lblCariStaff.Font = new System.Drawing.Font("Segoe UI", 9.5F);
+            this.lblCariStaff.Location = new System.Drawing.Point(12, 18);
+            this.lblCariStaff.Name = "lblCariStaff";
+            this.lblCariStaff.Size = new System.Drawing.Size(96, 21);
+            this.lblCariStaff.TabIndex = 0;
+            this.lblCariStaff.Text = "Cari Staff IT:";
+            // 
+            // txtCariStaff
+            // 
+            this.txtCariStaff.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.txtCariStaff.Font = new System.Drawing.Font("Segoe UI", 9.5F);
+            this.txtCariStaff.Location = new System.Drawing.Point(116, 14);
+            this.txtCariStaff.Name = "txtCariStaff";
+            this.txtCariStaff.Size = new System.Drawing.Size(340, 29);
+            this.txtCariStaff.TabIndex = 1;
+            this.txtCariStaff.TextChanged += new System.EventHandler(this.txtCariStaff_TextChanged);
+            // 
+            // btnHapusStaff
+            // 
+            this.btnHapusStaff.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            this.btnHapusStaff.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(239)))), ((int)(((byte)(68)))), ((int)(((byte)(68)))));
+            this.btnHapusStaff.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnHapusStaff.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
+            this.btnHapusStaff.ForeColor = System.Drawing.Color.White;
+            this.btnHapusStaff.Location = new System.Drawing.Point(689, 11);
+            this.btnHapusStaff.Name = "btnHapusStaff";
+            this.btnHapusStaff.Size = new System.Drawing.Size(160, 35);
+            this.btnHapusStaff.TabIndex = 2;
+            this.btnHapusStaff.Text = "Hapus Akun Staff";
+            this.btnHapusStaff.UseVisualStyleBackColor = false;
+            this.btnHapusStaff.Click += new System.EventHandler(this.btnHapusStaff_Click);
+            // 
+            // lblInfoStaff
+            // 
+            this.lblInfoStaff.AutoSize = true;
+            this.lblInfoStaff.Font = new System.Drawing.Font("Segoe UI", 8.5F);
+            this.lblInfoStaff.ForeColor = System.Drawing.Color.DimGray;
+            this.lblInfoStaff.Location = new System.Drawing.Point(12, 52);
+            this.lblInfoStaff.Name = "lblInfoStaff";
+            this.lblInfoStaff.Size = new System.Drawing.Size(555, 19);
+            this.lblInfoStaff.TabIndex = 3;
+            this.lblInfoStaff.Text = "* Pilih akun Staff IT pada tabel lalu klik Hapus Akun Staff. Data riwayat aktivitas tetap dipertahankan.";
+            // 
+            // dgvStaff
+            // 
+            this.dgvStaff.AllowUserToAddRows = false;
+            this.dgvStaff.AllowUserToDeleteRows = false;
+            this.dgvStaff.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom)
+            | System.Windows.Forms.AnchorStyles.Left)
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.dgvStaff.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
+            this.dgvStaff.BackgroundColor = System.Drawing.Color.White;
+            this.dgvStaff.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            this.dgvStaff.Location = new System.Drawing.Point(12, 78);
+            this.dgvStaff.Name = "dgvStaff";
+            this.dgvStaff.ReadOnly = true;
+            this.dgvStaff.RowHeadersVisible = false;
+            this.dgvStaff.RowHeadersWidth = 51;
+            this.dgvStaff.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
+            this.dgvStaff.Size = new System.Drawing.Size(837, 441);
+            this.dgvStaff.TabIndex = 4;
+            this.dgvStaff.CellClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvStaff_CellClick);
             // 
             // UC_Karyawan
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(245)))), ((int)(((byte)(247)))), ((int)(((byte)(250)))));
-            this.Controls.Add(this.dgvKaryawan);
-            this.Controls.Add(this.txtCari);
-            this.Controls.Add(this.lblCari);
-            this.Controls.Add(this.grpForm);
+            this.Controls.Add(this.tabKaryawan);
             this.Name = "UC_Karyawan";
             this.Size = new System.Drawing.Size(893, 585);
+            this.tabKaryawan.ResumeLayout(false);
+            this.tabPageKaryawan.ResumeLayout(false);
+            this.tabPageKaryawan.PerformLayout();
+            this.tabPageStaff.ResumeLayout(false);
+            this.tabPageStaff.PerformLayout();
             this.grpForm.ResumeLayout(false);
             this.tlpInputs.ResumeLayout(false);
             this.tlpInputs.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvKaryawan)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.dgvStaff)).EndInit();
             this.ResumeLayout(false);
-            this.PerformLayout();
 
         }
 
         #endregion
 
+        private System.Windows.Forms.TabControl tabKaryawan;
+        private System.Windows.Forms.TabPage tabPageKaryawan;
+        private System.Windows.Forms.TabPage tabPageStaff;
         private System.Windows.Forms.GroupBox grpForm;
         private System.Windows.Forms.TableLayoutPanel tlpInputs;
         private System.Windows.Forms.Label lblNik;
@@ -334,5 +460,10 @@ namespace ITAssetManagement.Views
         private System.Windows.Forms.Label lblCari;
         private System.Windows.Forms.TextBox txtCari;
         private System.Windows.Forms.DataGridView dgvKaryawan;
+        private System.Windows.Forms.Label lblCariStaff;
+        private System.Windows.Forms.TextBox txtCariStaff;
+        private System.Windows.Forms.Button btnHapusStaff;
+        private System.Windows.Forms.Label lblInfoStaff;
+        private System.Windows.Forms.DataGridView dgvStaff;
     }
 }

@@ -41,6 +41,8 @@ namespace ITAssetManagement.Views
             txtPasswordLama.Clear();
             txtPasswordBaru.Clear();
             txtKonfirmasiPassword.Clear();
+            txtPasswordHapus.Clear();
+            grpHapusAkun.Visible = user != null && !user.IsAdmin;
         }
 
         // Event klik tombol Simpan Perubahan untuk memperbarui profil di Supabase
@@ -74,6 +76,45 @@ namespace ITAssetManagement.Views
         private void btnReset_Click(object sender, EventArgs e)
         {
             ResetForm();
+        }
+
+        // Event klik tombol Hapus Akun Saya (Khusus Staff IT, dengan verifikasi password dan konfirmasi)
+        private void btnHapusAkun_Click(object sender, EventArgs e)
+        {
+            UserSession user = UserSession.Current;
+            if (user == null || user.IsAdmin)
+            {
+                Dialogs.Warn("Akun Admin tidak dapat dihapus!");
+                return;
+            }
+
+            if (string.IsNullOrEmpty(txtPasswordHapus.Text))
+            {
+                Dialogs.Warn("Password saat ini wajib diisi untuk konfirmasi penghapusan akun!");
+                txtPasswordHapus.Focus();
+                return;
+            }
+
+            string pesan = "Apakah Anda yakin ingin menghapus akun Anda (" + user.Username + ") secara permanen?\n\n"
+                + "Anda akan langsung keluar dari aplikasi dan tidak dapat login kembali dengan akun ini, namun data riwayat aktivitas tetap dipertahankan.";
+            if (!Dialogs.Confirm(pesan, "Konfirmasi Hapus Akun", true)) return;
+
+            OperationResult result = _authCtrl.DeleteOwnAccount(user.Username, txtPasswordHapus.Text);
+            Dialogs.Show(result);
+
+            if (result.Success)
+            {
+                MainForm mainForm = FindForm() as MainForm;
+                if (mainForm != null)
+                {
+                    mainForm.ForceLogout();
+                }
+            }
+            else
+            {
+                txtPasswordHapus.Clear();
+                txtPasswordHapus.Focus();
+            }
         }
     }
 }

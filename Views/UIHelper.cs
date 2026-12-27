@@ -190,7 +190,7 @@ namespace ITAssetManagement.Views
                 col.MinimumWidth = 55;
             }
             else if (col.Name == "KodeAset" || col.Name == "IdAlokasi" || col.Name == "NikKaryawan" || col.Name == "Nik" ||
-                     col.Name == "Status" || col.Name == "Kategori")
+                     col.Name == "Status" || col.Name == "Kategori" || col.Name == "Role")
             {
                 col.FillWeight = 68F;
                 col.MinimumWidth = 75;
@@ -281,6 +281,8 @@ namespace ITAssetManagement.Views
                 return "Belum ada data aset IT yang terdaftar.";
             if (gridName == "dgvKaryawan")
                 return "Belum ada data karyawan yang terdaftar.";
+            if (gridName == "dgvStaff")
+                return "Belum ada akun Staff IT yang terdaftar.";
             return "Data masih kosong.";
         }
 

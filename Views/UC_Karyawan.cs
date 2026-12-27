@@ -8,9 +8,11 @@ namespace ITAssetManagement.Views
     // Halaman Karyawan untuk menambah, mengubah, menghapus, dan mencari data karyawan
     public partial class UC_Karyawan : UserControl
     {
-        // Objek controller karyawan dan variabel penyimpan baris karyawan yang sedang dipilih dari tabel
+        // Objek controller karyawan/akun dan variabel penyimpan baris yang sedang dipilih dari tabel
         private readonly KaryawanController _karyawanCtrl = new KaryawanController();
+        private readonly AuthController _authCtrl = new AuthController();
         private KaryawanItem _selected;
+        private StaffAccountItem _selectedStaff;
 
         public UC_Karyawan()
         {
@@ -25,6 +27,7 @@ namespace ITAssetManagement.Views
 
             LoadGrid();
             ResetForm();
+            LoadStaffGrid();
         }
 
         // Memuat ulang isi tabel karyawan sesuai kata kunci pencarian
@@ -34,6 +37,16 @@ namespace ITAssetManagement.Views
                 ? "Belum ada data karyawan yang terdaftar. Silakan tambahkan karyawan baru melalui form di atas."
                 : "Tidak ditemukan karyawan yang cocok dengan kata kunci \"" + txtCari.Text.Trim() + "\".";
             UIHelper.BindGrid(dgvKaryawan, _karyawanCtrl.GetAll(txtCari.Text), emptyMsg);
+        }
+
+        // Memuat ulang isi tabel akun Staff IT (non-Admin) sesuai kata kunci pencarian
+        private void LoadStaffGrid()
+        {
+            _selectedStaff = null;
+            string emptyMsg = string.IsNullOrWhiteSpace(txtCariStaff.Text)
+                ? "Belum ada akun Staff IT yang terdaftar."
+                : "Tidak ditemukan akun Staff IT yang cocok dengan kata kunci \"" + txtCariStaff.Text.Trim() + "\".";
+            UIHelper.BindGrid(dgvStaff, _authCtrl.GetStaffAccounts(txtCariStaff.Text), emptyMsg);
         }
 
         // Mengosongkan form input dan menampilkan NIK karyawan urut berikutnya
@@ -126,6 +139,52 @@ namespace ITAssetManagement.Views
             cmbDivisi.Text = _selected.Divisi;
             txtJabatan.Text = _selected.Jabatan;
             txtKontak.Text = _selected.Kontak;
+        }
+
+        // Event pindah tab untuk menyegarkan seleksi tabel Akun Staff IT
+        private void tabKaryawan_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            if (tabKaryawan.SelectedTab == tabPageStaff)
+            {
+                _selectedStaff = null;
+                UIHelper.ClearSelection(dgvStaff);
+            }
+        }
+
+        // Event ketik kotak pencarian akun Staff IT dengan jeda 300ms (debounce)
+        private void txtCariStaff_TextChanged(object sender, EventArgs e)
+        {
+            UIHelper.Debounce(LoadStaffGrid);
+        }
+
+        // Event klik baris tabel Staff IT untuk memilih akun yang akan dihapus
+        private void dgvStaff_CellClick(object sender, DataGridViewCellEventArgs e)
+        {
+            if (e.RowIndex < 0 || e.RowIndex >= dgvStaff.Rows.Count) return;
+            _selectedStaff = dgvStaff.Rows[e.RowIndex].DataBoundItem as StaffAccountItem;
+        }
+
+        // Event klik tombol Hapus Akun Staff (Khusus Admin, dengan konfirmasi keamanan)
+        private void btnHapusStaff_Click(object sender, EventArgs e)
+        {
+            if (_selectedStaff == null)
+            {
+                Dialogs.Warn("Klik baris akun Staff IT pada tabel terlebih dahulu sebelum menghapus!");
+                return;
+            }
+
+            string pesan = "Apakah Anda yakin ingin menghapus akun Staff IT \"" + _selectedStaff.NamaLengkap
+                + "\" (username: " + _selectedStaff.Username + ")?\n\nAkun ini tidak akan bisa login kembali, namun data riwayat aktivitas tetap dipertahankan.";
+            if (!Dialogs.Confirm(pesan, "Konfirmasi Hapus Akun Staff", true)) return;
+
+            bool isAdmin = UserSession.Current != null && UserSession.Current.IsAdmin;
+            OperationResult result = _authCtrl.DeleteStaffAccount(_selectedStaff.Username, isAdmin);
+            Dialogs.Show(result);
+
+            if (result.Success)
+            {
+                LoadStaffGrid();
+            }
         }
     }
 }

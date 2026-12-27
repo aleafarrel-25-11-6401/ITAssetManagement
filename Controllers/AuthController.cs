@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Security.Cryptography;
 using System.Text;
 using ITAssetManagement.Models;
@@ -223,6 +224,85 @@ namespace ITAssetManagement.Controllers
             catch
             {
                 return OperationResult.Fail("Gagal memperbarui profil di server. Periksa koneksi internet Anda.");
+            }
+        }
+
+        // Mengambil seluruh daftar akun Staff IT (non-Admin) atau menyaringnya sesuai kata kunci
+        public List<StaffAccountItem> GetStaffAccounts(string keyword = "")
+        {
+            keyword = (keyword ?? "").Trim().ToLower();
+            return DataStore.GetStaffUsers()
+                .Where(u => !string.Equals(u.Role, "Admin", StringComparison.OrdinalIgnoreCase))
+                .Where(u => (u.Username ?? "").ToLower().Contains(keyword)
+                         || (u.NamaLengkap ?? "").ToLower().Contains(keyword)
+                         || (u.Role ?? "").ToLower().Contains(keyword))
+                .ToList();
+        }
+
+        // Menghapus akun Staff IT oleh Admin (akun Admin dilindungi, data riwayat tetap dipertahankan)
+        public OperationResult DeleteStaffAccount(string targetUsername, bool isAdmin)
+        {
+            if (!isAdmin)
+                return OperationResult.Fail("Hanya Admin yang memiliki akses untuk menghapus akun Staff IT!");
+
+            if (string.IsNullOrWhiteSpace(targetUsername))
+                return OperationResult.Fail("Pilih akun Staff IT pada tabel terlebih dahulu sebelum menghapus!");
+
+            string cleanTarget = targetUsername.Trim();
+            if (UserSession.Current != null
+                && string.Equals(UserSession.Current.Username, cleanTarget, StringComparison.Ordinal))
+                return OperationResult.Fail("Anda tidak dapat menghapus akun sendiri dari daftar Staff!");
+
+            try
+            {
+                Dictionary<string, object> row = DataStore.FindUser(cleanTarget);
+                if (row == null)
+                    return OperationResult.Fail("Akun pengguna tidak ditemukan!");
+
+                if (DataStore.ReadString(row, "role").Equals("Admin", StringComparison.OrdinalIgnoreCase))
+                    return OperationResult.Fail("Akun Admin tidak dapat dihapus!");
+
+                string savedUsername = DataStore.ReadString(row, "username");
+                DataStore.Delete("app_users?username=eq." + Uri.EscapeDataString(savedUsername) + "&role=eq.Staff");
+                DataStore.GetStaffUsers().RemoveAll(u => string.Equals(u.Username, savedUsername, StringComparison.Ordinal));
+                return OperationResult.Ok("Akun Staff IT \"" + savedUsername + "\" berhasil dihapus!");
+            }
+            catch
+            {
+                return OperationResult.Fail("Gagal menghapus akun Staff IT di server. Periksa koneksi internet Anda.");
+            }
+        }
+
+        // Menghapus akun Staff IT sendiri setelah memverifikasi password saat ini (data riwayat tetap dipertahankan)
+        public OperationResult DeleteOwnAccount(string currentUsername, string currentPassword)
+        {
+            if (string.IsNullOrWhiteSpace(currentUsername))
+                return OperationResult.Fail("Sesi pengguna tidak aktif, silakan login kembali!");
+
+            if (string.IsNullOrEmpty(currentPassword))
+                return OperationResult.Fail("Password saat ini wajib diisi untuk konfirmasi penghapusan akun!");
+
+            string cleanCurrent = currentUsername.Trim();
+
+            try
+            {
+                Dictionary<string, object> row = DataStore.FindUser(cleanCurrent);
+                string currentHash = HashPassword(currentPassword);
+
+                if (row == null || !string.Equals(DataStore.ReadString(row, "password"), currentHash, StringComparison.OrdinalIgnoreCase))
+                    return OperationResult.Fail("Password saat ini salah!");
+
+                if (DataStore.ReadString(row, "role").Equals("Admin", StringComparison.OrdinalIgnoreCase))
+                    return OperationResult.Fail("Akun Admin tidak dapat dihapus!");
+
+                string savedUsername = DataStore.ReadString(row, "username");
+                DataStore.Delete("app_users?username=eq." + Uri.EscapeDataString(savedUsername) + "&role=eq.Staff");
+                DataStore.ClearCache();
+                return OperationResult.Ok("Akun Anda berhasil dihapus. Anda akan diarahkan kembali ke halaman login.");
+            }
+            catch
+            {
+                return OperationResult.Fail("Gagal menghapus akun di server. Periksa koneksi internet Anda.");
             }
         }
     }

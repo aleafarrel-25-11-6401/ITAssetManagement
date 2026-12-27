@@ -103,6 +103,15 @@ namespace ITAssetManagement.Views
             }
         }
 
+        // Mengosongkan cache dan menutup MainForm untuk kembali ke FormLogin tanpa dialog konfirmasi
+        public void ForceLogout()
+        {
+            UIHelper.CancelDebounce();
+            DataStore.ClearCache();
+            IsLoggingOut = true;
+            Close();
+        }
+
         // Event klik tombol Logout untuk mengosongkan cache dan kembali ke FormLogin
         private void btnLogout_Click(object sender, EventArgs e)
         {
@@ -111,10 +120,7 @@ namespace ITAssetManagement.Views
                 return;
             }
 
-            UIHelper.CancelDebounce();
-            DataStore.ClearCache();
-            IsLoggingOut = true;
-            Close();
+            ForceLogout();
         }
     }
 }
